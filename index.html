@@ -47,29 +47,27 @@
   .crumb button:hover{opacity:.7}
   .head{border-bottom:2px solid color-mix(in srgb, var(--acc) 26%, var(--line))}
   /* ===== Clínica: colored top-band cards ===== */
-  .grid-tema{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-  .tema{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s;min-height:148px;display:flex;flex-direction:column}
-  .tema:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-  .tema .band{height:50px;background:var(--c)}
-  .tema .em{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:23px;margin:-24px 0 0 15px;box-shadow:0 4px 10px rgba(60,50,40,.16);position:relative;z-index:1}
-  .tema .body{padding:7px 15px 15px;display:flex;flex-direction:column;flex:1}
-  .tema .nm{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);line-height:1.2;margin:6px 0 auto}
-  .tema .ct{font-size:12px;color:var(--muted);margin-top:8px}
-  /* ===== Primeros pasos: numbered steps ===== */
-  .grid-step{display:flex;flex-direction:column;gap:14px;max-width:740px}
-  .step{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:18px 22px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
-  .step:hover{transform:translateX(5px);box-shadow:var(--shadow-lg)}
-  .step .num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--c);min-width:50px;text-align:center}
-  .step .sb{flex:1}
-  .step .sn{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink)}
-  .step .sc{font-size:13px;color:var(--muted);margin-top:3px}
-  .step .ar{color:var(--c);font-size:22px;font-weight:700}
-  /* ===== Herramientas: toolbox rows ===== */
+  .grid-tema{display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:18px}
+  .tema{position:relative;background:linear-gradient(150deg,#fff 0%,var(--tint) 58%,color-mix(in srgb,var(--c) 24%,#fff) 100%);border:1px solid color-mix(in srgb,var(--c) 16%,var(--line));border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 4px 16px rgba(60,50,40,.06);transition:transform .16s,box-shadow .16s;min-height:170px;display:flex;flex-direction:column;padding:20px 18px}
+  .tema::after{content:"";position:absolute;right:-20px;bottom:-20px;width:92px;height:92px;border-radius:50%;background:var(--c);opacity:.10}
+  .tema:hover{transform:translateY(-5px);box-shadow:0 18px 36px color-mix(in srgb,var(--c) 30%,transparent)}
+  .tema .em{position:relative;z-index:1;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.78);display:grid;place-items:center;font-size:28px;box-shadow:0 5px 12px rgba(60,50,40,.12);margin-bottom:14px}
+  .tema .nm{position:relative;z-index:1;font-family:var(--serif);font-size:17.5px;font-weight:600;color:var(--ink);line-height:1.2;margin-bottom:auto}
+  .tema .ct{position:relative;z-index:1;font-size:12.5px;color:var(--muted);margin-top:8px}
+  /* ===== Primeros pasos: tiles centradas ===== */
+  .grid-pp{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:18px}
+  .ppcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 18px 22px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s;overflow:hidden}
+  .ppcard::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--c)}
+  .ppcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .ppcard .em{width:64px;height:64px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:30px;margin:6px auto 14px}
+  .ppcard .nm{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);line-height:1.2}
+  .ppcard .ct{font-size:12.5px;color:var(--muted);margin-top:7px}
+  /* ===== Herramientas: vidrio esmerilado (mismo layout) ===== */
   .grid-tool{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   @media(max-width:720px){.grid-tool{grid-template-columns:1fr}}
-  .tool{display:flex;align-items:center;gap:15px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
-  .tool:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-  .tool .ti{width:52px;height:52px;border-radius:13px;background:var(--tint);display:grid;place-items:center;font-size:26px;flex:0 0 52px}
+  .tool{display:flex;align-items:center;gap:15px;background:rgba(255,255,255,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:15px 17px;cursor:pointer;box-shadow:0 4px 18px rgba(60,50,40,.07);transition:transform .15s,box-shadow .15s}
+  .tool:hover{transform:translateY(-3px);background:rgba(255,255,255,.62);box-shadow:var(--shadow-lg)}
+  .tool .ti{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--tint) 72%,#fff);display:grid;place-items:center;font-size:26px;flex:0 0 52px;border:1px solid rgba(255,255,255,.55)}
   .tool .tn{font-size:15.5px;font-weight:700;color:var(--ink)}
   .tool .tc{font-size:12.5px;color:var(--muted);margin-top:2px}
   /* ===== Intervenciones: technique badges ===== */
@@ -209,7 +207,7 @@ const COLORS={
   gold:{tint:"#F4ECD6",bar:"#B79A46"},green:{tint:"#E9EFE6",bar:"#6E8A6C"},rose:{tint:"#F9E7EA",bar:"#C06B7A"},gray:{tint:"#ECEAE6",bar:"#8C837A"}
 };
 const SEC_ACCENT={clinica:"teal",primeros:"blue",herramientas:"orange",intervenciones:"purple",formacion:"green",kitinfantil:"rose"};
-function gridClass(sec){return {clinica:"grid-tema",primeros:"grid-step",herramientas:"grid-tool",intervenciones:"grid-tech",formacion:"grid-book",kitinfantil:"grid-kid"}[sec]||"grid-tema"}
+function gridClass(sec){return {clinica:"grid-tema",primeros:"grid-pp",herramientas:"grid-tool",intervenciones:"grid-tech",formacion:"grid-book",kitinfantil:"grid-kid"}[sec]||"grid-tema"}
 function accentBar(sec){return (COLORS[SEC_ACCENT[sec]]||COLORS.teal).bar}
 const SECTIONS=[
   {id:"clinica",label:"Recursos por temática",title:"Clínica",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>'},
@@ -349,9 +347,8 @@ function folderCard(f){
   const em=f.emoji||"📁";const sec=f.section;
   const el=document.createElement("div");
   if(sec==="primeros"){
-    el.className="step";el.style.setProperty("--c",bar);
-    const n=String((f.order||0)+1).padStart(2,"0");
-    el.innerHTML=`<div class="num">${n}</div><div class="sb"><div class="sn">${esc(f.name)}</div><div class="sc">${ct}</div></div><div class="ar">→</div>`;
+    el.className="ppcard";el.style.setProperty("--c",bar);el.style.setProperty("--tint",c.tint);
+    el.innerHTML=`<div class="em">${em}</div><div class="nm">${esc(f.name)}</div><div class="ct">${ct}</div>`;
   }else if(sec==="herramientas"){
     el.className="tool";el.style.setProperty("--tint",c.tint);
     el.innerHTML=`<div class="ti">${em}</div><div><div class="tn">${esc(f.name)}</div><div class="tc">${ct}</div></div>`;
@@ -365,8 +362,8 @@ function folderCard(f){
     el.className="kid";el.style.setProperty("--tint",c.tint);
     el.innerHTML=`<div class="ke">${em}</div><div class="kn">${esc(f.name)}</div><div class="kc">${ct}</div>`;
   }else{
-    el.className="tema";el.style.setProperty("--c",bar);
-    el.innerHTML=`<div class="band"></div><div class="em">${em}</div><div class="body"><div class="nm">${esc(f.name)}</div><div class="ct">${ct}</div></div>`;
+    el.className="tema";el.style.setProperty("--c",bar);el.style.setProperty("--tint",c.tint);
+    el.innerHTML=`<div class="em">${em}</div><div class="nm">${esc(f.name)}</div><div class="ct">${ct}</div>`;
   }
   el.onclick=()=>{view="folder";curFolder=f.id;setSearch("");render()};
   return el;
