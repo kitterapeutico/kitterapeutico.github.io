@@ -195,8 +195,8 @@
       <div class="announce" id="announce" style="display:none">
         <div class="an-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
         <div>
-          <div class="an-tt">Próxima actualización</div>
-          <div class="an-tx" id="anTx">Este sábado 8 de agosto sumamos nuevos contenidos: ejes clínicos, orientación clínica, más técnicas para intervenir, y más.</div>
+          <div class="an-tt">Prossimo aggiornamento</div>
+          <div class="an-tx" id="anTx">Venerdì 18 dicembre il sito si aggiornerà con nuovi contenuti.</div>
         </div>
       </div>
     </div>
@@ -335,6 +335,7 @@ function render(){
       const cg=document.createElement("div");cg.className="cgrid";loose.forEach(f=>cg.appendChild(fileCard(f)));stage.appendChild(cg);
     }
   }
+  document.getElementById("announce").style.display="flex";
 }
 
 function folderCard(f){
