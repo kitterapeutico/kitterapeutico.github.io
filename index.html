@@ -154,10 +154,13 @@ const COLORS={
   gold:{tint:"#F4ECD6"},green:{tint:"#E9EFE6"},rose:{tint:"#F9E7EA"},gray:{tint:"#ECEAE6"}
 };
 const SECTIONS=[
-  {id:"tematica",label:"Recursos por temática",title:"Clínica",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>'},
-  {id:"herramientas",label:"Herramientas de sesión",title:"Sesión",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h11l3 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 8h6M8 12h8M8 16h5"/></svg>'}
+  {id:"clinica",label:"Recursos por temática",title:"Clínica",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>'},
+  {id:"primeros",label:"Primeros pasos",title:"Primeros pasos",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>'},
+  {id:"herramientas",label:"Herramientas de sesión",title:"Sesión",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h11l3 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 8h6M8 12h8M8 16h5"/></svg>'},
+  {id:"intervenciones",label:"Intervenciones",title:"Intervenciones",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'},
+  {id:"formacion",label:"Formación y bibliografía",title:"Formación",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>'}
 ];
-const SEC_META={tematica:{label:"Recursos por temática",title:"Clínica"},herramientas:{label:"Herramientas de sesión",title:"Sesión"},kitinfantil:{label:"Kit infantil",title:"Kit infantil"}};
+const SEC_META={clinica:{label:"Recursos por temática",title:"Clínica"},primeros:{label:"Primeros pasos",title:"Primeros pasos"},herramientas:{label:"Herramientas de sesión",title:"Sesión"},intervenciones:{label:"Intervenciones",title:"Intervenciones"},formacion:{label:"Formación y bibliografía",title:"Formación"},kitinfantil:{label:"Kit infantil",title:"Kit infantil"}};
 const CAT=window.CATALOG||{folders:[],files:[]};
 function col(k){return COLORS[k]||COLORS.gray}
 function esc(s){return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -277,10 +280,6 @@ function render(){
       const cg=document.createElement("div");cg.className="cgrid";loose.forEach(f=>cg.appendChild(fileCard(f)));stage.appendChild(cg);
     }
   }
-  document.getElementById("anTx").textContent = (view==="kitinfantil")
-    ? "El sábado 8 de agosto se van a agregar nuevos recursos al Kit infantil."
-    : "Este sábado 8 de agosto sumamos nuevos contenidos: ejes clínicos, orientación clínica, más técnicas para intervenir, y más.";
-  document.getElementById("announce").style.display="flex";
 }
 
 function folderCard(f){
